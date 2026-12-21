@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>크레용 스케치북 — 손으로 배우는 어린이 그림판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .top { height: 96px; }
+  .brand img { height: 62px; }
+  .spread { position: relative; margin: 6px auto 0; width: min(1220px, calc(100vw - 120px)); height: calc(100vh - 150px); min-height: 520px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--paper); border-radius: 6px 14px 14px 6px; padding: 92px 34px 30px 76px;
+    box-shadow: 0 1px 0 #e8dcc8, 0 3px 0 #f3ead9, 0 5px 0 #e5d7bf, 0 7px 0 #f3ead9, 0 9px 0 #dccbb0, 0 18px 34px rgba(60,30,10,.4); }
+  .spread::before { content: ''; position: absolute; left: 16px; top: 22px; bottom: 22px; width: 38px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='34'%3E%3Ccircle cx='30' cy='17' r='4.5' fill='%23d9ccb6'/%3E%3Cpath d='M30 13.5 C12 11 2 14.5 2 17 C2 20 12 22.5 30 20.5' fill='none' stroke='%236f6a64' stroke-width='3.8' stroke-linecap='round'/%3E%3Cpath d='M29 14 C13 12.5 5 15 5 17' fill='none' stroke='%23c8c3bc' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y center top / 38px 34px; }
+  .spread::after { content: ''; position: absolute; top: 14px; bottom: 14px; left: calc(50% + 21px); width: 2px; background: linear-gradient(transparent, #eadfcb 8%, #eadfcb 92%, transparent); }
+  .welcome { position: absolute; top: -18px; left: 50%; transform: translateX(-46%) rotate(-.8deg); display: flex; align-items: center; gap: 14px;
+    background: #fff; padding: 12px 34px 12px 18px; border-radius: 4px; box-shadow: 0 4px 12px rgba(70,40,15,.25); z-index: 4; white-space: nowrap; }
+  .welcome img { height: 86px; margin: -26px 0 -16px; }
+  .welcome h1 { font-family: var(--hand); font-weight: normal; font-size: 34px; margin: 0; }
+  .welcome p { margin: 2px 0 0; font-size: 16px; font-weight: 600; color: var(--ink-soft); }
+  .welcome .tape { top: -12px; left: 24px; transform: rotate(-8deg); }
+  .welcome .tape.pink { left: auto; right: 22px; transform: rotate(7deg); }
+
+  .leaf { position: relative; padding: 0 26px; display: flex; min-height: 0; }
+  .card { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: 10px; padding: 30px 30px 28px; min-height: 0;
+    box-shadow: 0 2px 6px rgba(70,40,15,.14); }
+  .card.mission { background: #fff7dc; }
+  .card.free { background: #fff1ea; }
+  .card .tape { top: -12px; left: -16px; transform: rotate(-24deg); }
+  .card .tape.lemon { left: auto; right: -18px; transform: rotate(24deg); }
+  .card h2 { font-family: var(--hand); font-weight: normal; font-size: clamp(38px, 5.6vh, 54px); line-height: 1.1; margin: 0; }
+  .card .desc { margin: 10px 0 0; font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+  .card .art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; margin: 14px 0 18px; }
+  .card .go { align-self: center; font-size: 30px; padding: 14px 44px; }
+  .card .note { text-align: center; margin: 12px 0 0; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); min-height: 1.2em; }
+
+  /* 미션 도장판 */
+  .board-mini { position: relative; background: #fff; border-radius: 10px; padding: 16px 16px 12px; box-shadow: 0 2px 6px rgba(70,40,15,.15); transform: rotate(-1.5deg); }
+  .board-mini b { display: block; font-family: var(--hand); font-weight: normal; font-size: 20px; margin-bottom: 8px; }
+  .board-mini ol { display: grid; grid-template-columns: repeat(6, 38px); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .board-mini li { width: 38px; height: 38px; border-radius: 50%; border: 2px dashed #cdb48e; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #b39a77; }
+  .board-mini li.done { border: 2px solid #d9443a; color: #d9443a; background: #fff1ee; }
+  .art .mascot { height: min(220px, 26vh); }
+  .art .pic { max-height: min(270px, 31vh); max-width: 100%; border-radius: 8px; box-shadow: 0 3px 8px rgba(70,40,15,.2); transform: rotate(1.5deg); }
+
+  .card .art { overflow: hidden; }
+  .card .art img { max-height: 100%; min-height: 0; object-fit: contain; }
+  @media (max-height: 820px) {
+    .top { height: 70px; }
+    .brand img { height: 44px; }
+    .spread { height: calc(100vh - 106px); min-height: 480px; padding: 74px 28px 22px 70px; }
+    .welcome { padding: 8px 26px 8px 14px; }
+    .welcome img { height: 64px; margin: -18px 0 -10px; }
+    .welcome h1 { font-size: 27px; }
+    .welcome p { font-size: 14px; }
+    .card { padding: 20px 24px 16px; }
+    .card h2 { font-size: 34px; }
+    .card .desc { font-size: 15px; margin-top: 6px; }
+    .card .art { margin: 8px 0 12px; }
+    .card .go { font-size: 24px; padding: 10px 34px; }
+    .card .note { margin-top: 6px; font-size: 13px; }
+    .board-mini { padding: 10px 12px 8px; }
+    .board-mini b { font-size: 17px; margin-bottom: 6px; }
+    .board-mini ol { grid-template-columns: repeat(6, 32px); gap: 6px; }
+    .board-mini li { width: 32px; height: 32px; font-size: 13px; }
+    .foot { bottom: 3px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="img/logo.png" alt="크레용 스케치북"><small>손으로 배우는<br>어린이 그림판</small></div>
+</header>
+
+<main class="spread">
+  <div class="welcome">
+    <span class="tape"></span><span class="tape pink"></span>
+    <img src="img/crayon_cheer.png" alt="">
+    <div><h1>크레용 스케치북에 온 걸 환영해요!</h1><p>컴퓨터 그림판 도구를 하나씩 쉽고 재미있게 배워요.</p></div>
+  </div>
+
+  <section class="leaf">
+    <div class="card mission">
+      <span class="tape"></span><span class="tape lemon"></span>
+      <h2>미션으로 연습하기</h2>
+      <p class="desc">연필, 지우개, 도형, 채우기, 글자까지 도구를 하나씩 차근차근! 미션 11개를 깨 봐요.</p>
+      <div class="art">
+        <img class="mascot" src="img/crayon_point.png" alt="">
+        <div class="board-mini"><b>내 미션 도장판</b><ol id="miniStamps"></ol></div>
+      </div>
+      <a class="btn go" id="missionGo" href="mission.html">미션 시작하기</a>
+      <p class="note" id="missionNote"></p>
+    </div>
+  </section>
+
+  <section class="leaf">
+    <div class="card free">
+      <span class="tape pink"></span><span class="tape lemon"></span>
+      <h2>자유롭게 그리기</h2>
+      <p class="desc">하얀 도화지에 내 마음대로! 배운 도구로 상상 속 그림을 그리고 저장해요.</p>
+      <div class="art"><img class="pic" src="img/card_free.jpg" alt="스케치북에 그린 무지개, 해님, 꽃, 강아지 그림"></div>
+      <a class="btn warm go" href="free.html">도화지 열기</a>
+      <p class="note">그림 주제가 떠오르지 않으면 주제 뽑기를 눌러 봐요.</p>
+    </div>
+  </section>
+</main>
+<p class="foot">제작 : 김정이 선생님 · © 2026 Lala AI Class</p>
+
+<script>
+(function () {
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem('crayonSketch.done') || '[]'); } catch (e) { }
+  const N = 11;
+  document.getElementById('miniStamps').innerHTML = Array.from({ length: N }, (_, i) => `<li class="${done.includes(i + 1) ? 'done' : ''}">${i + 1}</li>`).join('');
+  const go = document.getElementById('missionGo'), note = document.getElementById('missionNote');
+  if (done.length >= N) { go.textContent = '처음부터 다시 하기'; go.href = 'mission.html?m=1'; note.textContent = '미션 11개를 모두 깼어요. 대단해요!'; }
+  else if (done.length) { go.textContent = '이어서 하기'; note.textContent = `미션 ${done.length}개 완료, ${N - done.length}개 남았어요.`; }
+  else note.textContent = '1번 미션부터 시작해요.';
+})();
+</script>
+</body>
+</html>
