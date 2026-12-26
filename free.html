@@ -3,56 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>자유롭게 그리기 · 크레용 스케치북</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/inner.css">
+
+<link rel="canonical" href="https://lalaclass.github.io/crayon-sketchbook/free.html">
+<script>location.replace('https://lalaclass.github.io/crayon-sketchbook/free.html' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://lalaclass.github.io/crayon-sketchbook/free.html"></noscript>
 </head>
-<body class="inner lay-b">
-<header class="bar">
-  <a class="logo" href="index.html"><img src="img/logo.png" alt="크레용 스케치북"></a>
-  <div class="idea">
-    <img id="ideaImg" src="img/crayon_think.png" alt="">
-    <small>무엇을 그릴까?</small>
-    <b id="ideaText">마음대로 그려요</b>
-    <button class="btn warm" id="ideaBtn" type="button">그림 주제 뽑기</button>
-  </div>
-  <a class="home-btn" href="index.html"><img class="ico" src="img/tools/home.png" alt="">처음으로</a>
-</header>
-
-<main class="desk">
-  <aside class="panel">
-    <h2>그림 도구</h2>
-    <div class="tools" id="tools"></div>
-    <h3>선 굵기</h3>
-    <div class="sizes" id="sizes"></div>
-  </aside>
-  <section class="canvas-area"><div class="stage" id="stage"></div></section>
-  <aside class="tray">
-    <div class="palette-box" id="palette"></div>
-    <div class="picked"><span>내가 고른 색</span><i id="swatch"></i><b id="swatchName"></b></div>
-    <button class="save-btn" id="saveBtn" type="button"></button>
-  </aside>
-</main>
-
-
-<script src="js/paint.js"></script>
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  const P = Paint.create({ stage: $('stage') });
-  $('saveBtn').innerHTML = Paint.ICONS.save + '저장하기';
-  Paint.buildUI(P, { tools: $('tools'), sizes: $('sizes'), palette: $('palette'), swatch: $('swatch'), swatchName: $('swatchName'), save: $('saveBtn') });
-
-  const IDEAS = ['우리 집', '내가 좋아하는 동물', '맛있는 간식', '바닷속 친구들', '우주 여행', '내 얼굴', '꽃밭', '눈사람', '무지개 마을',
-    '공룡', '멋진 자동차', '생일 케이크', '우리 가족', '놀이터', '비 오는 날', '로봇 친구', '과일 바구니', '꿈에서 본 나라'];
-  let last = -1;
-  $('ideaBtn').addEventListener('click', () => {
-    let i; do { i = Math.floor(Math.random() * IDEAS.length); } while (i === last);
-    last = i;
-    $('ideaText').textContent = IDEAS[i];
-    $('ideaImg').src = 'img/crayon_point.png';
-  });
-})();
-</script>
-</body>
+<body><p><a href="https://lalaclass.github.io/crayon-sketchbook/free.html">주소가 바뀌었어요. 새 주소로 가기</a></p></body>
 </html>
